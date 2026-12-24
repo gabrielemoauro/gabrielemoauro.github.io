@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gabriele Moauro, aspirante giornalista</title>
 <meta name="description" content="Aspirante giornalista a Roma. Articoli, interviste video e contatti di Gabriele Moauro.">
+<link rel="canonical" href="https://gabrielemoauro.github.io/">
 <meta name="google-site-verification" content="9lFxdoJ9umPqv_DS9ZIqUTH3YqMqXHlCl3S5zi7rqX8">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gabrielemoauro.github.io/">
@@ -218,7 +219,7 @@ h1[tabindex]:focus{outline:none}
 .serie .elenco a:focus-visible{outline-offset:-3px}
 @media (min-width:700px){.serie h2{padding:16px 32px}.serie .elenco a{padding:20px 32px}}
 /* pezzo mio */
-.pezzo{max-width:38em}
+.pezzo>*{max-width:38em}
 .pezzo p{margin-bottom:1em}
 .pezzo h2{font-size:1.5rem;margin:1.6em 0 .6em}
 /* contatti */
@@ -568,6 +569,7 @@ h1[tabindex]:focus{outline:none}
   var pagine = Array.prototype.slice.call(document.querySelectorAll('.pagina'));
   var piede = document.getElementById('piede');
 
+  /* INIZIO-TENDINA */
   /* tendina «Articoli»: col mouse si apre passandoci sopra, col dito toccando */
   var tendina = document.querySelector('.tendina');
   var bottone = tendina.querySelector('button');
@@ -592,12 +594,14 @@ h1[tabindex]:focus{outline:none}
     setTimeout(function(){ bottone.focus({preventScroll: true}); }, 0);
   }); });
 
+  /* FINE-TENDINA */
+
   function mostra(cambio){
     var id = location.hash.slice(1);
     var p = pagine.filter(function(x){ return x.id === id; })[0] || pagine[0];
     pagine.forEach(function(x){ x.hidden = x !== p; });
     piede.hidden = p.id === 'contatti';
-    var voce = p.id.indexOf('pezzo-') === 0 ? 'per-conto-mio' : p.id;
+    var voce = p.id;
     tendina.classList.toggle('attiva', voce === 'gpkingdom' || voce === 'per-conto-mio');
     apri(false);
     document.querySelectorAll('nav li a').forEach(function(a){
